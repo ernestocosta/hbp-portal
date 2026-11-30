@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: portal_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-portal_hbp}
+      POSTGRES_USER: ${DB_USER:-portal}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-portal} -d ${DB_NAME:-portal_hbp}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: portal_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-portal_hbp}
+      DB_USER: ${DB_USER:-portal}
+      DB_PASSWORD: ${DB_PASSWORD:?defina no .env}
+
+      SESSION_SECRET: ${SESSION_SECRET:?defina no .env}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://SEU_SERVIDOR:8086,http://localhost:8086}
+
+      # Sincronização automática do catálogo (DNS + Nginx do servidor)
+      SYNC_DOMAIN: exemplo.local
+      SYNC_IGNORE: portal.exemplo.local
+      SYNC_INTERVAL_MINUTES: "10"
+    volumes:
+      - /etc/nginx:/etc/nginx:ro
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_INTRANET_URL: ${VITE_INTRANET_URL:-http://intranet.exemplo.local}
+        VITE_PORTAL_URL:   ${VITE_PORTAL_URL:-http://SEU_SERVIDOR:8086}
+    container_name: hbp-connect
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8086:80"
+
+volumes:
+  pgdata:
+    driver: local

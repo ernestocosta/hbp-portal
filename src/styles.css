@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Green health institutional palette */
+    --background: 129 42% 98%;
+    --foreground: 149 40% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 149 40% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 149 40% 9%;
+
+    --primary: 153 100% 22%;
+    --primary-foreground: 129 42% 98%;
+    --primary-glow: 155 100% 32%;
+
+    --secondary: 137 36% 92%;
+    --secondary-foreground: 152 55% 12%;
+
+    --muted: 137 28% 94%;
+    --muted-foreground: 145 9% 37%;
+
+    --accent: 142 51% 88%;
+    --accent-foreground: 153 100% 10%;
+
+    --destructive: 0 71% 51%;
+    --destructive-foreground: 0 0% 99%;
+
+    --success: 140 57% 42%;
+    --success-foreground: 0 0% 99%;
+
+    --border: 137 16% 88%;
+    --input: 137 16% 88%;
+    --ring: 153 100% 22%;
+
+    --sidebar: 137 37% 97%;
+    --sidebar-foreground: 149 40% 9%;
+    --sidebar-primary: 153 100% 22%;
+    --sidebar-primary-foreground: 0 0% 99%;
+    --sidebar-accent: 142 40% 89%;
+    --sidebar-accent-foreground: 152 55% 12%;
+    --sidebar-border: 137 16% 88%;
+    --sidebar-ring: 153 100% 22%;
+
+    /* Gradients & shadows (convertidos de oklch/color-mix para hsl, compat CentBrowser) */
+    --gradient-primary: linear-gradient(135deg, hsl(149 100% 19%), hsl(155 100% 29%));
+    --gradient-hero: linear-gradient(135deg, hsl(149 100% 19%) 0%, hsl(159 100% 27%) 60%, hsl(169 100% 33%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(137 44% 97%), hsl(0 0% 100%));
+
+    --shadow-sm: 0 1px 2px 0 hsla(149, 100%, 19%, 0.08);
+    --shadow-md: 0 4px 12px -2px hsla(149, 100%, 19%, 0.12);
+    --shadow-lg: 0 12px 32px -8px hsla(149, 100%, 19%, 0.18);
+    --shadow-glow: 0 0 40px hsla(155, 100%, 29%, 0.25);
+
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 146 46% 4%;
+    --foreground: 129 15% 96%;
+
+    --card: 148 34% 8%;
+    --card-foreground: 129 15% 96%;
+
+    --popover: 148 34% 8%;
+    --popover-foreground: 129 15% 96%;
+
+    --primary: 156 100% 34%;
+    --primary-foreground: 146 46% 4%;
+    --primary-glow: 158 100% 38%;
+
+    --secondary: 148 25% 14%;
+    --secondary-foreground: 129 15% 96%;
+
+    --muted: 147 22% 13%;
+    --muted-foreground: 138 7% 61%;
+
+    --accent: 150 53% 15%;
+    --accent-foreground: 129 15% 96%;
+
+    --destructive: 2 77% 57%;
+    --destructive-foreground: 120 0% 96%;
+
+    --success: 138 47% 49%;
+    --success-foreground: 146 46% 4%;
+
+    --border: 146 12% 14%;
+    --input: 146 10% 16%;
+    --ring: 156 100% 34%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-md);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-lg);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
